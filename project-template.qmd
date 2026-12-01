@@ -65,8 +65,7 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 ## Question #1: Xingyu Duan - Do lower-income neighbourhoods struggle more with shelter costs than higher-income neighbourhoods, and does this differ for renters and owners?
 
-Housing affordability is a key factor in evaluating a city. When we discuss the life in Toronto, we immediately think of the housing cost squeezes the lower-income group the most, our goal is to test if it is true, base on this, we extend to the difference between renters and owners' situations because their behave might be different.
-
+This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently.  If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support.
 ## Q1: Variables & Approach
 
 **Variables used:**
