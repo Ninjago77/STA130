@@ -1,7 +1,7 @@
 ---
 title: "Project Title"
 subtitle: "Project subtitle (if applicable)"
-author: "Your names | Group #X"
+author: "Angela, David, Dea, Jessica, Shaun | Group 204-A"
 date: today
 format:
   beamer:
@@ -23,6 +23,7 @@ library(tidyverse)
 library(knitr)
 library(cowplot)
 library(moderndive)
+library(broom)
 knitr::opts_chunk$set(
 echo = FALSE,
 include = TRUE,
@@ -44,9 +45,9 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 ## Introduction
 
-**Overall Theme:** \[The wellbeing of wealthy vs less wealthy neighbourhoods in Toronto\]
+**Overall Theme:** Urban Planning and Neighbourhood Infrastructure Development: Does Toronto's neighbourhood infrastructure reflect the people who live there?
 
-**Research Goal:** \[Determine how socioeconomic differences are associated with housing, public safety, crisis rates, amenities, and businesses.\]
+**Research Goal:**
 
 **Target Population:** \[All 158 neighbourhoods in Toronto city.\]
 
@@ -56,12 +57,14 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 **Key Variables:**
 
-- Variable 1: \[Description\]
-- Variable 2: \[Description\]
+- median_household_income: Median total annual household income in 2020, measured in Canadian dollars. Half of households have incomes below this value, and approximately half have incomes above it.
+- pct_renters_30plus_shelter: percentage of tenant households spending 30% or more of income on shelter.
+- pct_owners_30plus_shelter: percentage of owner households spending 305 or more of income on shelter.
+- median_monthly_rent: Median monthly shelter costs for rented dwellings, measured in Canadian dollars. Includes rent and applicable utilities and municipal services.
 
 **Data Wrangling:**
 
-- \[Any transformations, new variables created\]
+- \[income_group: grouping of median_household_income to low, medium, and high.\]
 
 ## Question #1: Xingyu Duan - Do lower-income neighbourhoods struggle more with shelter costs than higher-income neighbourhoods, and does this differ for renters and owners?
 
@@ -117,39 +120,226 @@ toronto |>
   kable(caption = "Median housing cost measures by income group")
 ```
 
-Insights for Q1
+Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income. 2. Median rent is higher in higher-income areas (\$1500 vs \$ 1320). 3. Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43).
 
-1.  Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income.
-2.  Median rent is higher in higher-income areas (\$1500 vs \$ 1320).
-3.  Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43).
+## Question #2: Jessica - Playground and Splash Pad Level of Service and Children
 
-## Question #2: \[Name - Question Statement\]
+How does the proportion of children in a neighbourhood relate to its number of playgrounds per 1,000 children? How does the proportion of children in a neighbourhood relate to its number of playgrounds per 1,000 children?
 
-hello world
-
-\[Repeat structure from Q1\]
+This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them. This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them.
 
 ## Q2: Variables & Approach
 
+**Variables used:**
+
+- 
+
+  ```         
+  The percentage of residents aged 0-14 years
+  ```
+
+- 
+
+  ```         
+  Total number of people living in the neighbourhood
+  ```
+
+- 
+
+  ```         
+  The number of playground facilities in the neighbourhood.
+  ```
+
+- 
+
+  ```         
+  The number of splash pad facilities in the neighbourhood.
+  ```
+
+**New variables/groups defined:**
+
+- Population of children: total number of residents aged 0-14 years
+- Number of playgrounds and splash pads per 1000 children: a variable that takes the total number of playgrounds and splash pads, divides it by the product of the population and percentage of children, and multiplies it by 1000
+
 ## Q2: Visualization
+
+```{r q1-plot, echo = FALSE}
+#Your plot code here 
+
+playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
+                                      + num_splash_pads)/(population*(pct_children/100))*1000))
+                                      
+scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k_children)) +
+              geom_point() +
+              geom_smooth(method = "lm", se = FALSE) +
+              labs(title = "Child Concentration vs Service Level of Playgrounds and Splash pads",
+                  x = "Percentage of Residents Aged 0-14",
+                   y = "Number of Playgrounds and Splash Pads per 1000 Children")
+
+
+scatterplot
+
+```
+
+```{r q1-plot, echo = FALSE}
+#Your plot code here 
+
+playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
+                                      + num_splash_pads)/(population*(pct_children/100))*1000))
+                                      
+scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k_children)) +
+              geom_point() +
+              geom_smooth(method = "lm", se = FALSE) +
+              labs(title = "Child Concentration vs Service Level of Playgrounds and Splash pads",
+                  x = "Percentage of Residents Aged 0-14",
+                   y = "Number of Playgrounds and Splash Pads per 1000 Children")
+
+
+scatterplot
+
+```
 
 ## Q2: Summary Table
 
-## Question #3: \[Name - Question Statement\]
+```{r q1-table, echo = FALSE}
+#Your summary table here
+
+# Here is an example of a nicely formatted table, using the kable function
+
+model1 <- lm(num_play_splash_per_1k_children ~ pct_children, data = playground)
+
+
+model1 |> tidy() |> select(term, estimate) |>
+  kable(caption = "Linear Regression Model of the Concentration of Children vs Level of Service of Playgrounds and Splash Pads")
+
+```
+
+Insights for Q2
+
+1\. There is a very weak, if any, negative association between concentration of children and level of service of playgrounds and splash pads. The R\^2 value is 0.05, so only 5% of the association is explained by the relationship between the 2 variables
+
+2.  If we were to interpret the linear regression, we would say that for every 1% increase in percent children in the population, the number of playgrounds and splash pads per 1000 kids decreases by 0.108. The intercept does not make sense, as you cannot divide by 0 kids.
+
+3.  This means that Toronto is doing a good job of providing a proportional amount of playgrounds and splash pads to each neighbourhood, so it is supporting its neighbourhoods well in terms of play infrastructure for children
+
+- Limitation: we do not have data on the size of the playgrounds. Maybe a neighbourhood with a few large playgrounds supports a neighbourhood just as well as a neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
+
+## Question #3: Deandra Azzahra - Is the proportion of residents who commute by walking associated with the density of takeout food establishments across Toronto neighbourhoods?
+
+Takeout food is convenient for people traveling on foot who may not have time or ability to cook. Neighbourhoods with a higher proportion of walking commuters may therefore have stronger demand for quick meals along their routes, motivating more takeout establishments to locate there.
 
 ## Q3: Variables & Approach
 
+**Variables used:**
+
+- pct_walk_commuters: Percentage of employed commuters who walk as their main mode of transportation to work, among those with a usual workplace or no fixed workplace address.
+- takeout_food_per_km2: Number of licensed take-out or retail food establishments per square kilometre of neighbourhood area.
+
+**New variables/groups defined:**
+
+- category_walk_pct: A grouped rank for pct_walk_commuter, with 'low' for \<= 15, 'medium' for \<= 30, and 'high' for \>30
+
 ## Q3: Visualization
+
+```{r, echo=FALSE}
+Q3_toronto <- toronto |> 
+  mutate(category_walk_pct = case_when(pct_walk_commuters <= 15 ~ 'low',
+                                        pct_walk_commuters <= 30 ~ 'medium',
+                                        pct_walk_commuters > 30 ~ 'high'))
+
+```
+
+```{r q3-plot, echo=FALSE}
+Q3_toronto |>
+  ggplot(aes(x = pct_walk_commuters,
+             y = takeout_food_per_km2, 
+             color = category_walk_pct)) +
+  geom_point() +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(
+    x = "Percentage of Walking Commuters",
+    y = "Takeout Establishments per km²",
+    title = "Walking Commuters (grouped by rank) vs. Takeout Density "
+  )
+```
 
 ## Q3: Summary Table
 
-## Question #4: \[Name - Question Statement\] (if applicable)
+```{r q3-table, echo=FALSE}
+Q3_toronto |>
+  group_by(category_walk_pct) |>
+  summarise(
+    Count = n(),
+    Mean_Walk = mean(pct_walk_commuters, na.rm = TRUE),
+    Median_Takeout = median(takeout_food_per_km2, na.rm = TRUE),
+    Mean_Takeout = mean(takeout_food_per_km2, na.rm = TRUE)
+  ) |>
+  kable(digits = 2)
+```
+
+Insights for Q3:
+
+1\. There is a positive association between the percentage of walking commuters and takeout establishment density across Toronto neighbourhoods, though the slope is much steeper in the high walking category than in low or medium. The adjusted R-squared value is 0.7148, meaning 71.48% of the variation in takeout density is explained by the model.
+
+2\. From the interaction model (high is the baseline category), for every 1% increase in walking commuters in the high group, takeout density increases by 11.933 establishments per $\text{km}^2$ compared to a slope of about 2.080 ($11.933 - 9.853$) for low and 1.263 ($11.933 - 10.670$) for medium. The baseline intercept (-351.138) does not make practical sense on its own because a neighbourhood cannot have negative takeout establishments per $\text{km}^2$ (and 0% walking commuters is outside the high group's range).
+
+3\. This suggests that neighbourhoods with high walking commuters (like in dense/commercial areas) tend to concentrate many more takeout options per $\text{km}^2$, whereas most lower and moderate-walking neighbourhoods have much lower takeout density with only gradual increases.
+
+## Question #4: Angela Zhang - Is there an association between the proportion of high-rise buildings in Toronto neighbourhoods and parkland available per resident?
+
+Public green spaces are an essential component of neighbourhoods, supporting the well-being of residents and serving as safe recreational spaces. Additionally, trees and vegetation provide shade and natural cooling, which alieviates the urban heat island effect, which may be more pertinent to areas with larger proportions of high-rise buildings, considering the fact that densely packed buildings and paved surfaces block airflow and trap more heat. Unlike residents of detached or low-rise homes with yards, residents in high-rise neighbourhoods rely entirely on public parks for outdoor recreation and fresh air, making their need for parkland higher than that of their low-rise counterparts. This research question investigates whether high-rise neighbourhoods rightfully have more parkland available per resident to suit their living needs, as well as identifying neighbourhoods where this necessity may not be met. This information is valuable to urban planners, as it determines priority neighbourhoods for parkland development, narrowing focus on areas where infrastructure may not serve its residents as well.
 
 ## Q4: Variables & Approach
 
-## Q4: Visualization
+**Variables Used:**
 
+- pct_highrise: Percentage of occupied private dwellings that are apartments in buildings with five or more storeys.
+- parkland_area_km2: Total area of land classified as parkland within the neighbourhood, measured in square kilometres (km2).
+- population: Total number of people living in the neighbourhood.
+
+**New variables/groups defined:**
+
+- parkland_per_resident: Area of parkland, measured in square meters (m2), per person living in the neighbourhood.
+
+## Q4: Visualization
+```{r, echo = FALSE}
+toronto <- toronto |>
+  mutate(parkland_per_resident = (park_area_km2*1000000)/population)
+```
+
+```{r q4-plot, echo = FALSE}
+#Your plot code here 
+parkland_plot <- toronto |>
+  ggplot(aes(x=pct_highrise, y=parkland_per_resident, color = toronto_region)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Percentage of high-rise buildings vs. parkland per resident in Toronto neighbourhoods",
+    x = "Percentage of high-rise buildings",
+    y = "Area of parkland per person (m2)")
+
+parkland_plot
+```
 ## Q4: Summary Table
+
+```{r q4-table, echo = FALSE}
+#Your summary table here
+parkland_model <- lm(parkland_per_resident ~ pct_highrise + toronto_region, data = toronto)
+
+parkland_model |>
+  tidy() |>
+  kable(caption = "Linear Regression Model of the Percentage of High-rise buildings vs. Parkland per Resident (m2)")
+```
+
+Insights for Q4:
+
+1\. All four Toronto regions generally have a negative association between the percentage of high-rise buildings in a neighbourhood and the area of parkland per resident. The fitted regression line for Toronto and East York is visibly below those of Etobicoke, North York, and Scarborough, and also appears flatter. All regions have notable outliers around the lower percentage of high-rise buildings (from 0% to 50%), with Toronto and East York being the only one with a notable outlier on the higher end of percentage of high-rise buildings (at around 90%). Scarborough had one extreme outlier at 500 m^2 per person, which was excluded from the plot to improve readability of the plot and to avoid influence on the fitted regression line. The R-squared value is 0.105, meaning only 10.5% of the variation in parkland per resident is explained by this model. This is to be expected, as there are many other geographical and historical factors also influencing parkland availability.
+
+2\. From the linear regression model, holding Toronto regions constant, every 1 percent increase in high-rise buildings is associated with an average decrease of 0.18 square meters of parkland per resident. The predicted intercepts of Etobicoke (40.62 m^2), North York (35.65 m^2), and Scarborough (37.72 m^2) are similar, while the intercept of Toronto and East York is lower (22.01 m^2). 
+
+3\. The results suggest that neighbourhoods with higher concentrations of high-rise buildings tend to have less parkland per resident across all regions of Toronto, especially Toronto and East York. This indicates that residents in high-rise neighbourhoods not only do not have equal parkland per person, but also have less than those in low-rise neighbourhoods. Thus, the City of Toronto should prioritize developping or expanding more green spaces in these high-density areas, in order to better serve the local residents. 
+
+Limitations: The population variable is from 2021 and is thus outdated, meaning it may not accurately depict the current situation. In addition, non-park green spaces are excluded from the scope of the variable park_area_km2 used, meaning there could be unaccounted for green spaces that exist in the neighbourhoods. This means that individual site conditions must further be analyzed and considered alongside this data.
 
 ## Overall Limitations
 
