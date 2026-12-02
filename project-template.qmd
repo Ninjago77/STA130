@@ -161,16 +161,17 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 
 **New variables/groups defined:**
 
-- Population of children: total number of residents aged 0-14 years
-- Number of playgrounds and splash pads per 1000 children: a variable that takes the total number of playgrounds and splash pads, divides it by the product of the population and the percentage of children divided by 100, and multiplies it by 1000
+- Population of children: total number of residents aged 0-14 years - the product of the population and the percentage of children divded by 100
+- Number of playgrounds and splash pads per 1000 children: a variable that takes the total number of playgrounds and splash pads, divides it by the population of children, and multiplies it by 1000
 
 ## Q2: Visualization
 
 ```{r q2-plot, echo = FALSE}
 #Your plot code here 
 
-playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
-                                      + num_splash_pads)/(population*(pct_children/100))*1000))
+playground <- toronto |> mutate(pop_children = population*(pct_children/100),
+  num_play_splash_per_1k_children = ((num_playgrounds
+                                      + num_splash_pads)/(pop_children)*1000))
                                       
 scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k_children)) +
               geom_point() +
@@ -182,7 +183,6 @@ scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k
 
 
 scatterplot
-
 ```
 
 ## Q2: Summary Table
