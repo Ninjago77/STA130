@@ -6,6 +6,10 @@ date: today
 format:
   beamer:
     theme: Madrid
+    include-in-header:
+      text: |
+        \usepackage{etoolbox}
+        \makeatletter\patchcmd{\beamer@@tmpl@footline}{.333333\paperwidth}{.58\paperwidth}{}{}\patchcmd{\beamer@@tmpl@footline}{.333333\paperwidth}{.22\paperwidth}{}{}\makeatother
     colortheme: default
     fonttheme: serif
     aspectratio: 169
