@@ -127,11 +127,11 @@ toronto |>
 
 Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income. 2. Median rent is higher in higher-income areas (\$1500 vs \$ 1320). 3. Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43).
 
-## Question #2: Jessica - Playground and Splash Pad Level of Service and Children
+## Question #2: Jessica Jung - Playground and Splash Pad Level of Service and Children
 
-How does the proportion of children in a neighbourhood relate to its number of playgrounds per 1,000 children? How does the proportion of children in a neighbourhood relate to its number of playgrounds per 1,000 children?
+How does the number of playgrounds and splash pads per 1,000 children in a neighbourhood relate to the neighbourhood's proportion of children?
 
-This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them. This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them.
+This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from greater investment in them.
 
 ## Q2: Variables & Approach
 
@@ -140,13 +140,13 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 - 
 
   ```         
-  The percentage of residents aged 0-14 years
+  The percentage of residents aged 0-14 years.
   ```
 
 - 
 
   ```         
-  Total number of people living in the neighbourhood
+  The total number of people living in the neighbourhood.
   ```
 
 - 
@@ -164,7 +164,7 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 **New variables/groups defined:**
 
 - Population of children: total number of residents aged 0-14 years
-- Number of playgrounds and splash pads per 1000 children: a variable that takes the total number of playgrounds and splash pads, divides it by the product of the population and percentage of children, and multiplies it by 1000
+- Number of playgrounds and splash pads per 1000 children: a variable that takes the total number of playgrounds and splash pads, divides it by the product of the population and the percentage of children divided by 100, and multiplies it by 1000
 
 ## Q2: Visualization
 
@@ -177,9 +177,10 @@ playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrou
 scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k_children)) +
               geom_point() +
               geom_smooth(method = "lm", se = FALSE) +
-              labs(title = "Child Concentration vs Service Level of Playgrounds and Splash pads",
+              labs(title = "Playground and Splash Pad Service Levels vs Child Concentration",
                   x = "Percentage of Residents Aged 0-14",
-                   y = "Number of Playgrounds and Splash Pads per 1000 Children")
+                   y = "Playgrounds & Splash Pads per 1k Children",
+                  caption = str_wrap("Fig 2. Scatterplot showing the relationship between playground and splash pad levels of service and the percentage of children across Toronto neighbourhoods."), width = 100)
 
 
 scatterplot
@@ -197,19 +198,22 @@ model1 <- lm(num_play_splash_per_1k_children ~ pct_children, data = playground)
 
 
 model1 |> tidy() |> select(term, estimate) |>
-  kable(caption = "Linear Regression Model of the Concentration of Children vs Level of Service of Playgrounds and Splash Pads")
+  mutate(estimate = round(estimate, 2)) |>
+  mutate(term = recode(term,
+      "pct_children" = "Child Concentration")) |>
+  kable(caption = "Linear Regression Model of the Relationship Between the Level of Service of Playgrounds and Splash Pads and the Concentration of Children") 
 
 ```
 
 Insights for Q2
 
-1\. There is a very weak, if any, negative association between concentration of children and level of service of playgrounds and splash pads. The R\^2 value is 0.05, so only 5% of the association is explained by the relationship between the 2 variables
+1\. There is a very weak, if any, negative association between concentration of children and level of service of playgrounds and splash pads. The R\^2 value is 0.05, so the model only accounts for about 5% of the variation in facility service lavels across neighbourhoods.
 
 2.  If we were to interpret the linear regression, we would say that for every 1% increase in percent children in the population, the number of playgrounds and splash pads per 1000 kids decreases by 0.108. The intercept does not make sense, as you cannot divide by 0 kids.
 
 3.  This means that Toronto is doing a good job of providing a proportional amount of playgrounds and splash pads to each neighbourhood, so it is supporting its neighbourhoods well in terms of play infrastructure for children
 
-- Limitation: we do not have data on the size of the playgrounds. Maybe a neighbourhood with a few large playgrounds supports a neighbourhood just as well as a neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
+- Limitation: we do not have data on the size of the playgrounds. It is possible that a neighbourhood with a few large playgrounds supports a neighbourhood just as well as a neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
 
 ## Question #3: Deandra Azzahra - Is the proportion of residents who commute by walking associated with the density of takeout food establishments across Toronto neighbourhoods?
 
@@ -337,9 +341,9 @@ parkland_model |>
 
 Insights for Q4:
 
-1\. All four Toronto regions generally have a negative association between the percentage of high-rise buildings in a neighbourhood and the area of parkland per resident. The fitted regression line for Toronto and East York is visibly below those of Etobicoke, North York, and Scarborough, and also appears flatter. All regions have notable outliers around the lower percentage of high-rise buildings (from 0% to 50%), with Toronto and East York being the only one with a notable outlier on the higher end of percentage of high-rise buildings (at around 90%). Scarborough had one extreme outlier at 500 $m^2$ per person, which was excluded from the plot to improve readability of the plot and to avoid influence on the fitted regression line. The R-squared value is 0.105, meaning only 10.5% of the variation in parkland per resident is explained by this model. This is to be expected, as there are many other geographical and historical factors also influencing parkland availability.
+1\. All four Toronto regions generally have a negative association between the percentage of high-rise buildings in a neighbourhood and the area of parkland per resident. The fitted regression line for Toronto and East York is visibly below those of Etobicoke, North York, and Scarborough, and also appears flatter. All regions have notable outliers around the lower percentage of high-rise buildings (from 0% to 50%), with Toronto and East York being the only one with a notable outlier on the higher end of percentage of high-rise buildings (at around 90%). Scarborough had one extreme outlier at 500 m^2 per person, which was excluded from the plot to improve readability of the plot and to avoid influence on the fitted regression line. The R-squared value is 0.105, meaning only 10.5% of the variation in parkland per resident is explained by this model. This is to be expected, as there are many other geographical and historical factors also influencing parkland availability.
 
-2\. From the linear regression model, holding Toronto regions constant, every 1 percent increase in high-rise buildings is associated with an average decrease of 0.18 square meters of parkland per resident. The predicted intercepts of Etobicoke (40.62 $m^2$), North York (35.65 $m^2$), and Scarborough (37.72 $m^2$) are similar, while the intercept of Toronto and East York is lower (22.01 $m^2$).
+2\. From the linear regression model, holding Toronto regions constant, every 1 percent increase in high-rise buildings is associated with an average decrease of 0.18 square meters of parkland per resident. The predicted intercepts of Etobicoke (40.62 m^2), North York (35.65 m^2), and Scarborough (37.72 m^2) are similar, while the intercept of Toronto and East York is lower (22.01 m^2). 
 
 3\. The results suggest that neighbourhoods with higher concentrations of high-rise buildings tend to have less parkland per resident across all regions of Toronto, especially Toronto and East York. This indicates that residents in high-rise neighbourhoods not only do not have equal parkland per person, but also have less than those in low-rise neighbourhoods. Thus, the City of Toronto should prioritize developping or expanding more green spaces in these high-density areas, in order to better serve the local residents.
 
