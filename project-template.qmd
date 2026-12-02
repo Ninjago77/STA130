@@ -129,7 +129,7 @@ Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower v
 
 How does the proportion of children in a neighbourhood relate to its number of playgrounds and splash pads per 1,000 children?
 
-This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them. This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them.
+This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them. 
 
 ## Q2: Variables & Approach
 
