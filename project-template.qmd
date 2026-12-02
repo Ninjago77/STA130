@@ -68,8 +68,7 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 ## Question #1: Xingyu Duan - Do lower-income neighbourhoods struggle more with shelter costs than higher-income neighbourhoods, and does this differ for renters and owners?
 
-This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently.  If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support.
-## Q1: Variables & Approach
+This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support. \## Q1: Variables & Approach
 
 **Variables used:**
 
@@ -163,7 +162,7 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 
 ## Q2: Visualization
 
-```{r q1-plot, echo = FALSE}
+```{r q2-plot, echo = FALSE}
 #Your plot code here 
 
 playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
@@ -181,7 +180,7 @@ scatterplot
 
 ```
 
-```{r q1-plot, echo = FALSE}
+```{r q2-plotb, echo = FALSE}
 #Your plot code here 
 
 playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
@@ -201,7 +200,7 @@ scatterplot
 
 ## Q2: Summary Table
 
-```{r q1-table, echo = FALSE}
+```{r q2-table, echo = FALSE}
 #Your summary table here
 
 # Here is an example of a nicely formatted table, using the kable function
@@ -296,7 +295,7 @@ Public green spaces are an essential component of neighbourhoods, supporting the
 - pct_highrise: Percentage of occupied private dwellings that are apartments in buildings with five or more storeys.
 - parkland_area_km2: Total area of land classified as parkland within the neighbourhood, measured in square kilometres (km2).
 - population: Total number of people living in the neighbourhood.
-- toronto_region: Broad geographic region of Toronto in which the neighbourhood is located. Categories are Etobicoke York, North York, Scarborough, and Toronto and East York. Regions are based on the City of Toronto's Community Council boundaries. 
+- toronto_region: Broad geographic region of Toronto in which the neighbourhood is located. Categories are Etobicoke York, North York, Scarborough, and Toronto and East York. Regions are based on the City of Toronto's Community Council boundaries.
 
 **New variables/groups defined:**
 
@@ -304,6 +303,7 @@ Public green spaces are an essential component of neighbourhoods, supporting the
 - Community council areas (toronto_region): The variable toronto_region was used as a grouping variable. The neighbourhoods plotted on the scatterplot are colour-coded based on the four Toronto regions and used to fit separate linear regression lines (Etobicoke York, North York, Scarborough, and Toronto and East York).
 
 ## Q4: Visualization
+
 ```{r, echo = FALSE}
 toronto <- toronto |>
   mutate(parkland_per_resident = (park_area_km2*1000000)/population)
@@ -322,6 +322,7 @@ parkland_plot <- toronto |>
 
 parkland_plot
 ```
+
 ## Q4: Summary Table
 
 ```{r q4-table, echo = FALSE}
@@ -335,13 +336,129 @@ parkland_model |>
 
 Insights for Q4:
 
-1\. All four Toronto regions generally have a negative association between the percentage of high-rise buildings in a neighbourhood and the area of parkland per resident. The fitted regression line for Toronto and East York is visibly below those of Etobicoke, North York, and Scarborough, and also appears flatter. All regions have notable outliers around the lower percentage of high-rise buildings (from 0% to 50%), with Toronto and East York being the only one with a notable outlier on the higher end of percentage of high-rise buildings (at around 90%). Scarborough had one extreme outlier at 500 m^2 per person, which was excluded from the plot to improve readability of the plot and to avoid influence on the fitted regression line. The R-squared value is 0.105, meaning only 10.5% of the variation in parkland per resident is explained by this model. This is to be expected, as there are many other geographical and historical factors also influencing parkland availability.
+1\. All four Toronto regions generally have a negative association between the percentage of high-rise buildings in a neighbourhood and the area of parkland per resident. The fitted regression line for Toronto and East York is visibly below those of Etobicoke, North York, and Scarborough, and also appears flatter. All regions have notable outliers around the lower percentage of high-rise buildings (from 0% to 50%), with Toronto and East York being the only one with a notable outlier on the higher end of percentage of high-rise buildings (at around 90%). Scarborough had one extreme outlier at 500 m\^2 per person, which was excluded from the plot to improve readability of the plot and to avoid influence on the fitted regression line. The R-squared value is 0.105, meaning only 10.5% of the variation in parkland per resident is explained by this model. This is to be expected, as there are many other geographical and historical factors also influencing parkland availability.
 
-2\. From the linear regression model, holding Toronto regions constant, every 1 percent increase in high-rise buildings is associated with an average decrease of 0.18 square meters of parkland per resident. The predicted intercepts of Etobicoke (40.62 m^2), North York (35.65 m^2), and Scarborough (37.72 m^2) are similar, while the intercept of Toronto and East York is lower (22.01 m^2). 
+2\. From the linear regression model, holding Toronto regions constant, every 1 percent increase in high-rise buildings is associated with an average decrease of 0.18 square meters of parkland per resident. The predicted intercepts of Etobicoke (40.62 m\^2), North York (35.65 m\^2), and Scarborough (37.72 m\^2) are similar, while the intercept of Toronto and East York is lower (22.01 m\^2).
 
-3\. The results suggest that neighbourhoods with higher concentrations of high-rise buildings tend to have less parkland per resident across all regions of Toronto, especially Toronto and East York. This indicates that residents in high-rise neighbourhoods not only do not have equal parkland per person, but also have less than those in low-rise neighbourhoods. Thus, the City of Toronto should prioritize developping or expanding more green spaces in these high-density areas, in order to better serve the local residents. 
+3\. The results suggest that neighbourhoods with higher concentrations of high-rise buildings tend to have less parkland per resident across all regions of Toronto, especially Toronto and East York. This indicates that residents in high-rise neighbourhoods not only do not have equal parkland per person, but also have less than those in low-rise neighbourhoods. Thus, the City of Toronto should prioritize developping or expanding more green spaces in these high-density areas, in order to better serve the local residents.
 
 Limitations: The population variable is from 2021 and is thus outdated, meaning it may not accurately depict the current situation. In addition, non-park green spaces are excluded from the scope of the variable park_area_km2 used, meaning there could be unaccounted for green spaces that exist in the neighbourhoods. This means that individual site conditions must further be analyzed and considered alongside this data.
+
+
+## Question #5: Shanvanth (Shaun) Arunmozhi - Do restaurant density and household income predict whether a Toronto neighbourhood has entertainment venues?
+
+- Entertainment venues (theatres, live music spaces, nightclubs) are part of a neighbourhood's social infrastructure.
+- **Why it matters:** Tests whether missing entertainment venues is mostly a commercial-zoning pattern (fewer restaurants nearby) or whether neighbourhood income also plays a role.
+- Comparing a restaurant-only model against a restaurant + income model shows how much income adds to predicting entertainment access.
+
+
+## Q5: Variables & Approach
+
+Variables used:
+
+- **Entertainment Venue Presence:** Whether a neighbourhood has at least one licensed entertainment venue (Yes or No).
+- **Restaurant Density:** Number of licensed eating or drinking establishments per square kilometre.
+- **Median Household Income:** Median total annual household income (2020 CAD).
+
+**Approach:**
+
+- Split the 158 neighbourhoods into a training set (75%) and a testing set (25%).
+- Fit two logistic regression models on the training set: one using restaurant density alone, and one using both restaurant density and household income.
+- Evaluated both models on the testing set using predicted probabilities, a 0.5 probability cutoff, and ROC curves.
+
+## Q5: Visualization
+
+```{r q5-prep, echo=FALSE}
+set.seed(130)
+
+# make binary 0/1 outcome
+q5_data <- toronto |>
+  mutate(has_ent = ifelse(has_entertainment == "Yes", 1, 0))
+
+# train / test split
+train_rows <- sample(1:nrow(q5_data), size = 118)
+train_data <- q5_data |> slice(train_rows)
+test_data  <- q5_data |> slice(-train_rows)
+
+# fit logistic models
+mod1 <- glm(has_ent ~ eating_establishments_per_km2,
+            data = train_data, family = "binomial")
+mod2 <- glm(has_ent ~ eating_establishments_per_km2 + median_household_income,
+            data = train_data, family = "binomial")
+
+# predict probabilities on test data
+pred1 <- mod1 |> augment(newdata = test_data, type.predict = "response")
+pred2 <- mod2 |> augment(newdata = test_data, type.predict = "response")
+```
+
+```{r q5-plot, echo=FALSE, fig.width=9, fig.height=3.5, out.width="95%"}
+# sigmoid curve plot
+p_sigmoid <- q5_data |>
+  ggplot(aes(x = eating_establishments_per_km2, y = has_ent)) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "glm", method.args = list(family = "binomial"), se = FALSE) +
+  geom_hline(yintercept = 0.5, linetype = "dashed") +
+  coord_cartesian(xlim = c(0, 80)) +
+  labs(
+    title = "Restaurant Density vs. Entertainment Venues",
+    x = "Eating Establishments per km²",
+    y = "Probability of Entertainment Venue"
+  ) +
+  theme_minimal()
+
+# ROC data for both models
+roc1 <- pred1 |>
+  arrange(desc(.fitted)) |>
+  mutate(
+    fpr = cumsum(has_ent == 0) / sum(has_ent == 0),
+    tpr = cumsum(has_ent == 1) / sum(has_ent == 1),
+    Model = "Restaurants only"
+  )
+
+roc2 <- pred2 |>
+  arrange(desc(.fitted)) |>
+  mutate(
+    fpr = cumsum(has_ent == 0) / sum(has_ent == 0),
+    tpr = cumsum(has_ent == 1) / sum(has_ent == 1),
+    Model = "Restaurants + Income"
+  )
+
+p_roc <- bind_rows(roc1, roc2) |>
+  ggplot(aes(x = fpr, y = tpr, color = Model)) +
+  geom_line(linewidth = 1) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dotted") +
+  labs(
+    title = "ROC Curves (Test Set)",
+    x = "1 - Specificity (False Positive Rate)",
+    y = "Sensitivity (True Positive Rate)",
+    color = NULL
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+plot_grid(p_sigmoid, p_roc, ncol = 2)
+```
+
+## Q5: Summary Table & Insights
+
+```{r q5-table, echo=FALSE}
+bind_rows(
+  pred1 |> mutate(Model = "Restaurants only"),
+  pred2 |> mutate(Model = "Restaurants + Income")
+) |>
+  mutate(pred_class = ifelse(.fitted >= 0.5, 1, 0)) |>
+  group_by(Model) |>
+  summarise(
+    Accuracy = round(mean(pred_class == has_ent), 3),
+    Sensitivity = round(sum(pred_class == 1 & has_ent == 1) / sum(has_ent == 1), 3),
+    Specificity = round(sum(pred_class == 0 & has_ent == 0) / sum(has_ent == 0), 3)
+  ) |>
+  kable(caption = "Test Set Classification Performance (Cutoff = 0.5)")
+```
+
+- **Strong commercial pattern:** As restaurant density increases, the predicted probability of having an entertainment venue rises sharply along the sigmoid curve.
+- **Income adds little:** Adding median household income produces nearly identical ROC curves and test accuracy (`r round(mean((pred1$.fitted >= 0.5) == pred1$has_ent), 3)` vs. `r round(mean((pred2$.fitted >= 0.5) == pred2$has_ent), 3)`), showing entertainment access tracks commercial density rather than wealth.
+- **Limitations:** With 158 neighbourhoods total, the test set is small (40 neighbourhoods), and business licences do not capture venue size or unlicensed community spaces.
 
 ## Overall Limitations
 
