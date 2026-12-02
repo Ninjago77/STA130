@@ -1,7 +1,7 @@
 ---
 title: "Project Title"
 subtitle: "Project subtitle (if applicable)"
-author: "Angela, David, Dea, Jessica, Shaun | Group 204-A"
+author: "Angela Zhang, Xingyu Duan, Deandra Azharra, Jessica Jung, Shaun Arunmozhi | Group 204-A"
 date: today
 format:
   beamer:
@@ -285,7 +285,7 @@ Insights for Q3:
 
 3\. This suggests that neighbourhoods with high walking commuters (like in dense/commercial areas) tend to concentrate many more takeout options per $\text{km}^2$, whereas most lower and moderate-walking neighbourhoods have much lower takeout density with only gradual increases.
 
-## Question #4: Angela Zhang - Is there an association between the proportion of high-rise buildings in Toronto neighbourhoods and parkland available per resident?
+## Question #4: Angela Zhang - Is there an association between the share of occupied dwelling in high-rise buildings and parkland available per resident across Toronto neighbourhoods?
 
 Public green spaces are an essential component of neighbourhoods, supporting the well-being of residents and serving as safe recreational spaces. Additionally, trees and vegetation provide shade and natural cooling, which alieviates the urban heat island effect, which may be more pertinent to areas with larger proportions of high-rise buildings, considering the fact that densely packed buildings and paved surfaces block airflow and trap more heat. Unlike residents of detached or low-rise homes with yards, residents in high-rise neighbourhoods rely entirely on public parks for outdoor recreation and fresh air, making their need for parkland higher than that of their low-rise counterparts. This research question investigates whether high-rise neighbourhoods rightfully have more parkland available per resident to suit their living needs, as well as identifying neighbourhoods where this necessity may not be met. This information is valuable to urban planners, as it determines priority neighbourhoods for parkland development, narrowing focus on areas where infrastructure may not serve its residents as well.
 
@@ -296,10 +296,12 @@ Public green spaces are an essential component of neighbourhoods, supporting the
 - pct_highrise: Percentage of occupied private dwellings that are apartments in buildings with five or more storeys.
 - parkland_area_km2: Total area of land classified as parkland within the neighbourhood, measured in square kilometres (km2).
 - population: Total number of people living in the neighbourhood.
+- toronto_region: Broad geographic region of Toronto in which the neighbourhood is located. Categories are Etobicoke York, North York, Scarborough, and Toronto and East York. Regions are based on the City of Toronto's Community Council boundaries. 
 
 **New variables/groups defined:**
 
-- parkland_per_resident: Area of parkland, measured in square meters (m2), per person living in the neighbourhood.
+- parkland_per_resident: Area of parkland, measured in square meters (m2), per person living in the neighbourhood. Parkland area was converted by multiplying the values of parkland_area_km2, measured in square kilometres, by 1000x1000. The value was then divided by the value of the population variable.
+- Community council areas (toronto_region): The variable toronto_region was used as a grouping variable. The neighbourhoods plotted on the scatterplot are colour-coded based on the four Toronto regions and used to fit separate linear regression lines (Etobicoke York, North York, Scarborough, and Toronto and East York).
 
 ## Q4: Visualization
 ```{r, echo = FALSE}
@@ -314,8 +316,8 @@ parkland_plot <- toronto |>
   geom_point(alpha = 0.5) +
   geom_smooth(method = "lm", se = FALSE) +
   labs(
-    title = "Percentage of high-rise buildings vs. parkland per resident in Toronto neighbourhoods",
-    x = "Percentage of high-rise buildings",
+    title = "Share of high-rise buildings vs. parkland per resident in Toronto neighbourhoods",
+    x = "Occupied dwellings in high-rise apartments (%)",
     y = "Area of parkland per person (m2)")
 
 parkland_plot
