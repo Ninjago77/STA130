@@ -161,7 +161,7 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 
 **New variables/groups defined:**
 
-- Population of children: total number of residents aged 0-14 years - the product of the population and the percentage of children divded by 100
+- Population of children: total number of residents aged 0-14 years - the product of the population and the percentage of children divided by 100
 - Number of playgrounds and splash pads per 1000 children: a variable that takes the total number of playgrounds and splash pads, divides it by the population of children, and multiplies it by 1000
 
 ## Q2: Visualization
@@ -203,7 +203,7 @@ model1 |> tidy() |> select(term, estimate) |>
 
 ```
 
-Insights for Q2
+## Q2:  Insights & Limitations: 
 
 1\. There is a very weak, if any, negative association between concentration of children and level of service of playgrounds and splash pads. The R\^2 value is 0.05, so the model only accounts for about 5% of the variation in facility service lavels across neighbourhoods.
 
