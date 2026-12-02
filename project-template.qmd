@@ -138,13 +138,13 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 - 
 
   ```         
-  The percentage of residents aged 0-14 years
+  The percentage of residents aged 0-14 years.
   ```
 
 - 
 
   ```         
-  Total number of people living in the neighbourhood
+  The total number of people living in the neighbourhood.
   ```
 
 - 
