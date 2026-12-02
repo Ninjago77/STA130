@@ -125,7 +125,7 @@ toronto |>
 
 Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income. 2. Median rent is higher in higher-income areas (\$1500 vs \$ 1320). 3. Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43).
 
-## Question #2: Jessica - Playground and Splash Pad Level of Service and Children
+## Question #2: Jessica Jung - Playground and Splash Pad Level of Service and Children
 
 How does the proportion of children in a neighbourhood relate to its number of playgrounds and splash pads per 1,000 children?
 
@@ -177,25 +177,8 @@ scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k
               geom_smooth(method = "lm", se = FALSE) +
               labs(title = "Playground and Splash Pad Service Levels vs Child Concentration",
                   x = "Percentage of Residents Aged 0-14",
-                   y = "Number of Playgrounds and Splash Pads per 1000 Children")
-
-
-scatterplot
-
-```
-
-```{r q1-plot, echo = FALSE}
-#Your plot code here 
-
-playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
-                                      + num_splash_pads)/(population*(pct_children/100))*1000))
-                                      
-scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k_children)) +
-              geom_point() +
-              geom_smooth(method = "lm", se = FALSE) +
-              labs(title = "Child Concentration vs Service Level of Playgrounds and Splash pads",
-                  x = "Percentage of Residents Aged 0-14",
-                   y = "Number of Playgrounds and Splash Pads per 1000 Children")
+                   y = "Playgrounds & Splash Pads per 1k Children",
+                  caption = str_wrap("Fig 2. Scatterplot showing the relationship between playground and splash pad levels of service and the percentage of children across Toronto neighbourhoods."), width = 100)
 
 
 scatterplot
@@ -216,7 +199,7 @@ model1 |> tidy() |> select(term, estimate) |>
   mutate(estimate = round(estimate, 2)) |>
   mutate(term = recode(term,
       "pct_children" = "Child Concentration")) |>
-  kable(caption = "Linear Regression Model of the Concentration of Children vs Level of Service of Playgrounds and Splash Pads") 
+  kable(caption = "Linear Regression Model of the Relationship Between the Level of Service of Playgrounds and Splash Pads and the Concentration of Children") 
 
 ```
 
@@ -228,7 +211,7 @@ Insights for Q2
 
 3.  This means that Toronto is doing a good job of providing a proportional amount of playgrounds and splash pads to each neighbourhood, so it is supporting its neighbourhoods well in terms of play infrastructure for children
 
-- Limitation: we do not have data on the size of the playgrounds. Maybe a neighbourhood with a few large playgrounds supports a neighbourhood just as well as a neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
+- Limitation: we do not have data on the size of the playgrounds. It is possible that a neighbourhood with a few large playgrounds supports a neighbourhood just as well as a neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
 
 ## Question #3: Deandra Azzahra - Is the proportion of residents who commute by walking associated with the density of takeout food establishments across Toronto neighbourhoods?
 
