@@ -209,7 +209,7 @@ model1 |> tidy() |> select(term, estimate) |>
 
 1\. There is a very weak, if any, negative association between the level of service of playgrounds and splash pads and the concentration of children. The R\^2 value is 0.05, so the model only accounts for about 5% of the variation in facility service levels across neighbourhoods.
 
-2.  If we were to interpret the linear regression, we would say that for every 1% increase in percent children in the population, the number of playgrounds and splash pads per 1000 kids decreases by 0.11. The intercept does not make sense, as you cannot divide by 0 kids.
+2.  If we were to interpret the linear regression, we would say that for every 1% increase in percent children in the population, the number of playgrounds and splash pads per 1000 kids decreases by 0.11. The intercept is not meaningful in context.
 
 3.  This means that Toronto is doing a good job of providing a proportional amount of playgrounds and splash pads to each neighbourhood, so it is supporting its neighbourhoods well in terms of play infrastructure for children.
 
