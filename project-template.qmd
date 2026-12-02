@@ -1,7 +1,7 @@
 ---
 title: "Project Title"
 subtitle: "Project subtitle (if applicable)"
-author: "Angela Zhang, Xingyu Duan, Deandra Azharra, Jessica Jung, Shaun Arunmozhi | Group 204-A"
+author: "Angela Zhang, Xingyu Duan, Deandra Azzahra, Jessica Jung, Shaun Arunmozhi | Group 204-A"
 date: today
 format:
   beamer:
@@ -49,13 +49,13 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 ## Introduction
 
-**Overall Theme:** Urban Planning and Neighbourhood Infrastructure Development: Does Toronto's neighbourhood infrastructure reflect the people who live there?
+**Overall Theme:** Urban Planning and Neighbourhood Development in Toronto Across Recreational Facilities, Housing Affordability, and Local Business Access (probably needs to add when Shaun’s question gets added) 
 
-**Research Goal:**
+**Research Goal:** Identify potential gaps in urban infrastructure, recreational facilities, housing affordability, and local business access, …, to inform future municipal planning decisions.
 
-**Target Population:** \[All 158 neighbourhoods in Toronto city.\]
+**Target Population:** All 158 neighbourhoods in Toronto city.
 
-**Audience:** \[Municipal policymakers, urban planners, community organisations.\]
+**Audience:** Municipal policymakers, urban planners, community organizations.
 
 ## Data Summary
 
@@ -229,18 +229,18 @@ Insights for Q2
 
 ## Question #3: Deandra Azzahra - Is the proportion of residents who commute by walking associated with the density of takeout food establishments across Toronto neighbourhoods?
 
-Takeout food is convenient for people traveling on foot who may not have time or ability to cook. Neighbourhoods with a higher proportion of walking commuters may therefore have stronger demand for quick meals along their routes, motivating more takeout establishments to locate there.
+Takeout food is convenient for people traveling on foot who may not have time or ability to cook, so neighbourhoods with more employed commuters who walk to work may generate stronger demand for quick meals. Understanding this relationship helps the City of Toronto decide where to allow more restaurants, prioritize sidewalk and pedestrian safety improvements in busy walkable areas, and identify walkable neighbourhoods that lack convenient local food options.
 
 ## Q3: Variables & Approach
 
 **Variables used:**
 
-- pct_walk_commuters: Percentage of employed commuters who walk as their main mode of transportation to work, among those with a usual workplace or no fixed workplace address.
-- takeout_food_per_km2: Number of licensed take-out or retail food establishments per square kilometre of neighbourhood area.
+-   pct_walk_commuters: Percentage of employed commuters who walk as their main mode of transportation to work, among those with a usual workplace or no fixed workplace address.
+-   takeout_food_per_km2: Number of licensed take-out or retail food establishments per square kilometre of neighbourhood area.
 
 **New variables/groups defined:**
 
-- category_walk_pct: A grouped rank for pct_walk_commuter, with 'low' for \<= 15, 'medium' for \<= 30, and 'high' for \>30
+-   category_walk_pct: A grouped level for pct_walk_commuters, with 'low' for $15\%$ or less, 'medium' for more than $15\%$ up to $30\%$, and 'high' for more than $30\%$
 
 ## Q3: Visualization
 
@@ -262,7 +262,9 @@ Q3_toronto |>
   labs(
     x = "Percentage of Walking Commuters",
     y = "Takeout Establishments per km²",
-    title = "Walking Commuters (grouped by rank) vs. Takeout Density "
+    title = "Walking Commuters (grouped by level) vs. Takeout Density ",
+    color = "Walking commuter level",
+    caption = "Source: City of Toronto Neighbourhood Profiles"
   )
 ```
 
@@ -270,6 +272,7 @@ Q3_toronto |>
 
 ```{r q3-table, echo=FALSE}
 Q3_toronto |>
+  mutate(category_walk_pct = factor(category_walk_pct, levels = c("low", "medium", "high"))) |>
   group_by(category_walk_pct) |>
   summarise(
     Count = n(),
@@ -277,16 +280,26 @@ Q3_toronto |>
     Median_Takeout = median(takeout_food_per_km2, na.rm = TRUE),
     Mean_Takeout = mean(takeout_food_per_km2, na.rm = TRUE)
   ) |>
-  kable(digits = 2)
+  kable(
+    digits = 2,
+    col.names = c(
+      "Walk Level",
+      "Count",
+      "Mean Walk (%)",
+      "Median Takeout (per km²)",
+      "Mean Takeout (per km²)"
+    ))
 ```
 
-Insights for Q3:
+## Q3:  Insight & Limitation: 
+Insight:
 
-1\. There is a positive association between the percentage of walking commuters and takeout establishment density across Toronto neighbourhoods, though the slope is much steeper in the high walking category than in low or medium. The adjusted R-squared value is 0.7148, meaning 71.48% of the variation in takeout density is explained by the model.
+1. There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted R2=0.715, explaining $71.5\%$ of variation).
+2. Each 1 percentage point increase in walking commuters corresponds to 11.93 more takeout establishments per km2 in the high-walking group (based on only 7 neighbourhoods), versus 2.08 for low and 1.26 for medium; the -351.14 baseline intercept is not practically meaningful outside the high group's $>30\%$ range.
+3. Dense commercial neighbourhoods with high walking commuter have a significantly higher concentration of takeout food options per km2, whereas low and medium-walking neighbourhoods show much lower densities with only gradual increases.
 
-2\. From the interaction model (high is the baseline category), for every 1% increase in walking commuters in the high group, takeout density increases by 11.933 establishments per $\text{km}^2$ compared to a slope of about 2.080 ($11.933 - 9.853$) for low and 1.263 ($11.933 - 10.670$) for medium. The baseline intercept (-351.138) does not make practical sense on its own because a neighbourhood cannot have negative takeout establishments per $\text{km}^2$ (and 0% walking commuters is outside the high group's range).
+Limitation: Although it has high correlation, it is important to note that we don’t know the percentage of walking commuters compared to the population of the neighbourhood, so we can not infer the quantity of walking commuters in this case.
 
-3\. This suggests that neighbourhoods with high walking commuters (like in dense/commercial areas) tend to concentrate many more takeout options per $\text{km}^2$, whereas most lower and moderate-walking neighbourhoods have much lower takeout density with only gradual increases.
 
 ## Question #4: Angela Zhang - Is there an association between the share of occupied dwelling in high-rise buildings and parkland available per resident across Toronto neighbourhoods?
 
