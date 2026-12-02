@@ -72,7 +72,9 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 ## Question #1: Xingyu Duan - Do lower-income neighbourhoods struggle more with shelter costs than higher-income neighbourhoods, and does this differ for renters and owners?
 
-This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support. \## Q1: Variables & Approach
+This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support. 
+
+## Q1: Variables & Approach
 
 **Variables used:**
 
@@ -167,24 +169,6 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 ## Q2: Visualization
 
 ```{r q2-plot, echo = FALSE}
-#Your plot code here 
-
-playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
-                                      + num_splash_pads)/(population*(pct_children/100))*1000))
-                                      
-scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k_children)) +
-              geom_point() +
-              geom_smooth(method = "lm", se = FALSE) +
-              labs(title = "Child Concentration vs Service Level of Playgrounds and Splash pads",
-                  x = "Percentage of Residents Aged 0-14",
-                   y = "Number of Playgrounds and Splash Pads per 1000 Children")
-
-
-scatterplot
-
-```
-
-```{r q2-plotb, echo = FALSE}
 #Your plot code here 
 
 playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
