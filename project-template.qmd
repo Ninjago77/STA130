@@ -1,7 +1,7 @@
 ---
 title: "Project Title"
 subtitle: "Project subtitle (if applicable)"
-author: "Angela Zhang, Xingyu Duan, Deandra Azzahra, Jessica Jung, Shaun Arunmozhi | Group 204-A"
+author: "Angela Zhang, Deandra Azzahra, Jessica Jung, Shaun Arunmozhi, Xingyu Duan | Group 204-A"
 date: today
 format:
   beamer:
@@ -94,9 +94,9 @@ cut_off <- median(toronto$median_household_income)
 
 toronto <- toronto |>
   mutate(income_group = case_when(
-           median_household_income >= cut_off ~ "Higher",
-           median_household_income < cut_off ~ "Lower"),
-         income_group = factor(income_group, levels = c("Lower", "Higher")))
+           median_household_income >= cut_off ~ "Higher income group",
+           median_household_income < cut_off ~ "Lower income group"),
+         income_group = factor(income_group, levels = c("Lower income group", "Higher income group")))
 ```
 
 ```{r q1-plot}
@@ -104,13 +104,14 @@ toronto <- toronto |>
 toronto |>
   ggplot(aes(x=income_group, y=pct_renters_30plus_shelter)) +
   geom_boxplot() +
-  labs(title = "Renter households", x = "Income group", y = "% spending 30%+ on shelter")
+  labs(title = "Renter households", x = "Income group", y = "Percentage of households that spend 30%+ on shelter")
 
 toronto |>
   ggplot(aes(x=income_group, y=pct_owners_30plus_shelter)) +
   geom_boxplot() +
-  labs(title = "Owner households", x = "Income group", y = "% spending 30%+ on shelter")
+  labs(title = "Owner households", x = "Income group", y = "Percentage of households that spend 30%+ on shelter")
 ```
+*How to read it: a value of 40 means 40 out of every 100 renter household spend 30% or more of their income on housing (the other 60 spend less). Each box covers the middle half of Toronto's neighbourhoods and the thick line is the typical (median) one.*
 
 ## Q1: Summary Table
 
