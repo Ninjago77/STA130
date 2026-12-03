@@ -346,8 +346,8 @@ parkland_model |>
   mutate(term=c("Intercept (Etobicoke York CC)", 
   "High-rise (%)", 
   "North York CC", 
-  "Scarborough CC, 
-  Toronto and East York CC"),
+  "Scarborough CC", 
+  "Toronto and East York CC"),
   estimate = round(estimate, 3)
   p.value = round(p.value, 3))
   kable(col.names = c("Term", "Estimate", "p-value"), 
