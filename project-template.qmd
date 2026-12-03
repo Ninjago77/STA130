@@ -349,7 +349,7 @@ parkland_model |>
   "Scarborough CC", 
   "Toronto and East York CC"),
   estimate = round(estimate, 3)
-  p.value = round(p.value, 3))
+  p.value = round(p.value, 3)) |>
   kable(col.names = c("Term", "Estimate", "p-value"), 
   caption = "Linear Regression Model of the Percentage of High-rise buildings vs. Parkland per Resident ($m^2$)")
 ```
