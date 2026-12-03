@@ -1,7 +1,7 @@
 ---
 title: "Project Title"
 subtitle: "Project subtitle (if applicable)"
-author: "Angela Zhang, Xingyu Duan, Deandra Azharra, Jessica Jung, Shaun Arunmozhi | Group 204-A"
+author: "Angela Zhang, Xingyu Duan, Deandra Azzahra, Jessica Jung, Shaun Arunmozhi | Group 204-A"
 date: today
 format:
   beamer:
@@ -53,9 +53,9 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 **Research Goal:** Identify potential gaps in urban infrastructure, recreational facilities, housing affordability, and local business access, …, to inform future municipal planning decisions.
 
-**Target Population:** \[All 158 neighbourhoods in Toronto city.\]
+**Target Population:** All 158 neighbourhoods in Toronto city.
 
-**Audience:** \[Municipal policymakers, urban planners, community organisations.\]
+**Audience:** Municipal policymakers, urban planners, community organizations.
 
 ## Data Summary
 
@@ -72,7 +72,9 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 ## Question #1: Xingyu Duan - Do lower-income neighbourhoods struggle more with shelter costs than higher-income neighbourhoods, and does this differ for renters and owners?
 
-This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support. \## Q1: Variables & Approach
+This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support. 
+
+## Q1: Variables & Approach
 
 **Variables used:**
 
@@ -125,11 +127,11 @@ toronto |>
 
 Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income. 2. Median rent is higher in higher-income areas (\$1500 vs \$ 1320). 3. Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43).
 
-## Question #2: Jessica - Playground and Splash Pad Level of Service and Children
+## Question #2: Jessica Jung - Playground and Splash Pad Level of Service and Children
 
-How does the proportion of children in a neighbourhood relate to its number of playgrounds per 1,000 children? How does the proportion of children in a neighbourhood relate to its number of playgrounds per 1,000 children?
+How does the number of playgrounds and splash pads per 1,000 children in a neighbourhood relate to the neighbourhood's proportion of children?
 
-This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them. This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from investment into building more of them.
+This question is relevant when exploring whether a neighbourhood's infrastructure supports its residents because playgrounds and splash pads are infrastructure that support the well-being of children in a neighbourhood. High-child neighbourhoods may be more likely to have a lower per capita rate of playground and splash pads, and might benefit from greater investment in them.
 
 ## Q2: Variables & Approach
 
@@ -138,13 +140,13 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 - 
 
   ```         
-  The percentage of residents aged 0-14 years
+  The percentage of residents aged 0-14 years.
   ```
 
 - 
 
   ```         
-  Total number of people living in the neighbourhood
+  The total number of people living in the neighbourhood.
   ```
 
 - 
@@ -161,45 +163,28 @@ This question is relevant when exploring whether a neighbourhood's infrastructur
 
 **New variables/groups defined:**
 
-- Population of children: total number of residents aged 0-14 years
-- Number of playgrounds and splash pads per 1000 children: a variable that takes the total number of playgrounds and splash pads, divides it by the product of the population and percentage of children, and multiplies it by 1000
+- Population of children: the total number of residents aged 0-14 years - the product of the population and the percentage of children divided by 100
+- Number of playgrounds and splash pads per 1000 children: a variable that takes the total number of playgrounds and splash pads, divides it by the population of children, and multiplies it by 1000
 
 ## Q2: Visualization
 
 ```{r q2-plot, echo = FALSE}
 #Your plot code here 
 
-playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
-                                      + num_splash_pads)/(population*(pct_children/100))*1000))
+playground <- toronto |> mutate(pop_children = population*(pct_children/100),
+  num_play_splash_per_1k_children = ((num_playgrounds
+                                      + num_splash_pads)/(pop_children)*1000))
                                       
 scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k_children)) +
               geom_point() +
               geom_smooth(method = "lm", se = FALSE) +
-              labs(title = "Child Concentration vs Service Level of Playgrounds and Splash pads",
+              labs(title = "Playground and Splash Pad Service Levels vs Child Concentration",
                   x = "Percentage of Residents Aged 0-14",
-                   y = "Number of Playgrounds and Splash Pads per 1000 Children")
+                   y = "Playgrounds & Splash Pads per 1k Children",
+                  caption = str_wrap("Fig 2. Scatterplot showing the relationship between playground and splash pad levels of service and the percentage of children across Toronto neighbourhoods."), width = 100)
 
 
 scatterplot
-
-```
-
-```{r q2-plotb, echo = FALSE}
-#Your plot code here 
-
-playground <- toronto |> mutate(num_play_splash_per_1k_children = ((num_playgrounds
-                                      + num_splash_pads)/(population*(pct_children/100))*1000))
-                                      
-scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k_children)) +
-              geom_point() +
-              geom_smooth(method = "lm", se = FALSE) +
-              labs(title = "Child Concentration vs Service Level of Playgrounds and Splash pads",
-                  x = "Percentage of Residents Aged 0-14",
-                   y = "Number of Playgrounds and Splash Pads per 1000 Children")
-
-
-scatterplot
-
 ```
 
 ## Q2: Summary Table
@@ -213,34 +198,39 @@ model1 <- lm(num_play_splash_per_1k_children ~ pct_children, data = playground)
 
 
 model1 |> tidy() |> select(term, estimate) |>
-  kable(caption = "Linear Regression Model of the Concentration of Children vs Level of Service of Playgrounds and Splash Pads")
+  mutate(estimate = round(estimate, 2)) |>
+  mutate(term = recode(term,
+      "pct_children" = "Child Concentration")) |>
+  kable(caption = "Linear Regression Model of the Relationship Between the Level of Service of Playgrounds and Splash Pads and the Concentration of Children") 
 
 ```
 
-Insights for Q2
+## Q2:  Insights & Limitations: 
 
-1\. There is a very weak, if any, negative association between concentration of children and level of service of playgrounds and splash pads. The R\^2 value is 0.05, so only 5% of the association is explained by the relationship between the 2 variables
+1\. There is a very weak, if any, negative association between the level of service of playgrounds and splash pads and the concentration of children. The R\^2 value is 0.05, so the model only accounts for about 5% of the variation in facility service levels across neighbourhoods.
 
-2.  If we were to interpret the linear regression, we would say that for every 1% increase in percent children in the population, the number of playgrounds and splash pads per 1000 kids decreases by 0.108. The intercept does not make sense, as you cannot divide by 0 kids.
+2.  If we were to interpret the linear regression, we would say that for every 1% increase in percent children in the population, the number of playgrounds and splash pads per 1000 kids decreases by 0.11. The intercept is not meaningful in context.
 
-3.  This means that Toronto is doing a good job of providing a proportional amount of playgrounds and splash pads to each neighbourhood, so it is supporting its neighbourhoods well in terms of play infrastructure for children
+## Q2: Insights and Limitations Continued
 
-- Limitation: we do not have data on the size of the playgrounds. Maybe a neighbourhood with a few large playgrounds supports a neighbourhood just as well as a neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
+3.  This means that Toronto is doing a good job of providing a proportional amount of playgrounds and splash pads to each neighbourhood, so it is supporting its neighbourhoods well in terms of play infrastructure for children.
+
+- Limitation: we do not have data on the size of the playgrounds and splash pads. It is possible that a neighbourhood with a few large playgrounds is just as supportive as neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
 
 ## Question #3: Deandra Azzahra - Is the proportion of residents who commute by walking associated with the density of takeout food establishments across Toronto neighbourhoods?
 
-Takeout food is convenient for people traveling on foot who may not have time or ability to cook. Neighbourhoods with a higher proportion of walking commuters may therefore have stronger demand for quick meals along their routes, motivating more takeout establishments to locate there.
+Takeout food is convenient for people traveling on foot who may not have time or ability to cook, so neighbourhoods with more employed commuters who walk to work may generate stronger demand for quick meals. Understanding this relationship helps the City of Toronto decide where to allow more restaurants, prioritize sidewalk and pedestrian safety improvements in busy walkable areas, and identify walkable neighbourhoods that lack convenient local food options.
 
 ## Q3: Variables & Approach
 
 **Variables used:**
 
-- pct_walk_commuters: Percentage of employed commuters who walk as their main mode of transportation to work, among those with a usual workplace or no fixed workplace address.
-- takeout_food_per_km2: Number of licensed take-out or retail food establishments per square kilometre of neighbourhood area.
+-   pct_walk_commuters: Percentage of employed commuters who walk as their main mode of transportation to work, among those with a usual workplace or no fixed workplace address.
+-   takeout_food_per_km2: Number of licensed take-out or retail food establishments per square kilometre of neighbourhood area.
 
 **New variables/groups defined:**
 
-- category_walk_pct: A grouped rank for pct_walk_commuter, with 'low' for \<= 15, 'medium' for \<= 30, and 'high' for \>30
+-   category_walk_pct: A grouped level for pct_walk_commuters, with 'low' for $15\%$ or less, 'medium' for more than $15\%$ up to $30\%$, and 'high' for more than $30\%$
 
 ## Q3: Visualization
 
@@ -262,7 +252,9 @@ Q3_toronto |>
   labs(
     x = "Percentage of Walking Commuters",
     y = "Takeout Establishments per km²",
-    title = "Walking Commuters (grouped by rank) vs. Takeout Density "
+    title = "Walking Commuters (grouped by level) vs. Takeout Density ",
+    color = "Walking commuter level",
+    caption = "Source: City of Toronto Neighbourhood Profiles"
   )
 ```
 
@@ -270,6 +262,7 @@ Q3_toronto |>
 
 ```{r q3-table, echo=FALSE}
 Q3_toronto |>
+  mutate(category_walk_pct = factor(category_walk_pct, levels = c("low", "medium", "high"))) |>
   group_by(category_walk_pct) |>
   summarise(
     Count = n(),
@@ -277,16 +270,26 @@ Q3_toronto |>
     Median_Takeout = median(takeout_food_per_km2, na.rm = TRUE),
     Mean_Takeout = mean(takeout_food_per_km2, na.rm = TRUE)
   ) |>
-  kable(digits = 2)
+  kable(
+    digits = 2,
+    col.names = c(
+      "Walk Level",
+      "Count",
+      "Mean Walk (%)",
+      "Median Takeout (per km²)",
+      "Mean Takeout (per km²)"
+    ))
 ```
 
-Insights for Q3:
+## Q3:  Insight & Limitation: 
+Insight:
 
-1\. There is a positive association between the percentage of walking commuters and takeout establishment density across Toronto neighbourhoods, though the slope is much steeper in the high walking category than in low or medium. The adjusted R-squared value is 0.7148, meaning 71.48% of the variation in takeout density is explained by the model.
+1. There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted R2=0.715, explaining $71.5\%$ of variation).
+2. Each 1 percentage point increase in walking commuters corresponds to 11.93 more takeout establishments per km2 in the high-walking group (based on only 7 neighbourhoods), versus 2.08 for low and 1.26 for medium; the -351.14 baseline intercept is not practically meaningful outside the high group's $>30\%$ range.
+3. Dense commercial neighbourhoods with high walking commuter have a significantly higher concentration of takeout food options per km2, whereas low and medium-walking neighbourhoods show much lower densities with only gradual increases.
 
-2\. From the interaction model (high is the baseline category), for every 1% increase in walking commuters in the high group, takeout density increases by 11.933 establishments per $\text{km}^2$ compared to a slope of about 2.080 ($11.933 - 9.853$) for low and 1.263 ($11.933 - 10.670$) for medium. The baseline intercept (-351.138) does not make practical sense on its own because a neighbourhood cannot have negative takeout establishments per $\text{km}^2$ (and 0% walking commuters is outside the high group's range).
+Limitation: Although it has high correlation, it is important to note that we don’t know the percentage of walking commuters compared to the population of the neighbourhood, so we can not infer the quantity of walking commuters in this case.
 
-3\. This suggests that neighbourhoods with high walking commuters (like in dense/commercial areas) tend to concentrate many more takeout options per $\text{km}^2$, whereas most lower and moderate-walking neighbourhoods have much lower takeout density with only gradual increases.
 
 ## Question #4: Angela Zhang - Is there an association between the share of occupied dwelling in high-rise buildings and parkland available per resident across Toronto neighbourhoods?
 
