@@ -185,7 +185,7 @@ scatterplot <- playground |> ggplot(aes(x=pct_children, y=num_play_splash_per_1k
               labs(title = "Playground and Splash Pad Service Levels vs Child Concentration",
                   x = "Percentage of Residents Aged 0-14",
                    y = "Playgrounds & Splash Pads per 1k Children",
-                  caption = str_wrap("Fig 2. Scatterplot showing the relationship between playground and splash pad levels of service and the percentage of children across Toronto neighbourhoods. The plot shows a very weak negative linear relationship between the variables."), width = 100)
+                  caption = str_wrap("Fig 2. Scatterplot showing the relationship between playground and splash pad levels of service and the percentage of children across Toronto neighbourhoods. The plot shows a weak negative linear relationship between the variables."), width = 100)
 
 
 scatterplot
