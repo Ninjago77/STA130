@@ -523,8 +523,8 @@ bind_rows(
 
 **References:**
 
-- \[Citation 1, if applicable\]
+- Zariro, Vashet, Mark Zvidzai, Henry Ndaimani, and Ratidzo Blessing Mapfumo. 2025. “Assessing the Impact of Green Spaces on the Urban Heat Island Effect.” Geocarto International 40 (1). doi:10.1080/10106049.2025.2603724.
 
 **Acknowledgements:**
 
-- \[Any acknowledgements, if applicable\]
+- Dataset from Toronto Open Data Portal & STA130 Instructors for Fall 2026
