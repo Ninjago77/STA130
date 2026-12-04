@@ -274,8 +274,6 @@ Q3_toronto |>
 
 ## Q3: Insight & Limitation:
 
-Insight:
-
 **Insights:**
 
 1.  There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted $R^2 = 0.715$, explaining $71.5\%$ of variation).
@@ -385,8 +383,6 @@ High-rise neighbourhoods across Toronto tend to have less parkland per resident 
 - Population data is from 2021 and may not reflect the current situation.
 
 - park_area_km2 excludes non-park green spaces – Individual site conditions must be evaluated alongside this data.
-
-
 
 ## Q5: Variables & Approach
 
@@ -500,7 +496,7 @@ bind_rows(
 
 **Future Directions:**
 
--  **Measure Capacity & Quality:** Incorporate facility square footage, park amenities, and venue size rather than relying solely on facility counts.
+- **Measure Capacity & Quality:** Incorporate facility square footage, park amenities, and venue size rather than relying solely on facility counts.
 
 - **Include Travel Across Borders:** Account for residents walking or taking transit to nearby neighbourhoods for parks, food, and entertainment.
 
