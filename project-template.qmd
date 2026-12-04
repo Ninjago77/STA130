@@ -129,6 +129,8 @@ toronto |>
   kable(caption = "Median housing cost measures by income group")
 ```
 
+## Q1: Insights and Limitations
+
 Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income. 2. Median rent is higher in higher-income areas (\$1500 vs \$ 1320). 3. Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43). - Limitation: 1. We compare neighbourhoods, not households: a "lower income" neighbourhood still has higher-income households. 2.The 30% rule is a simple cut-off: it counts a household spending 31% the same as one spending 60%, ignored the people who cannot find housing at all. 3. One cut-off (\$84,500) makes the two groups, so neighbourhoods just below and just above it are very similar.
 
 ## Question #2: Jessica Jung - Playground and Splash Pad Level of Service and Children
