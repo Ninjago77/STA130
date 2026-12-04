@@ -297,7 +297,7 @@ Insight:
 
 ## Question #4: Angela Zhang - Is there an association between the share of occupied dwelling in high-rise buildings and parkland available per resident across Toronto neighbourhoods?
 
-- Public green spaces are essential to neighbourhoods. Trees provide natural cooling to alleviate the urban heat island effect, whih is especially important in areas with densely packed buildings that block airflow and trap heat. Unlike residents of homes with yards, residents in high-rise neighbourhoods rely entirely on public parks for outdoor recreation, therefore increasing their need for parkland.
+- Public green spaces are essential to neighbourhoods. Trees provide natural cooling to alleviate the urban heat island effect, whih is especially important in areas with densely packed buildings that block airflow and trap heat. Unlike residents of homes with yards, residents in high-rise neighbourhoods rely entirely on public parks for outdoor recreation, therefore increasing their need for parkland. 
 
 - This research question investigates whether high-rise neighbourhoods rightfully have more parkland available per resident to suit their living needs, as well as identifying neighbourhoods where this necessity may not be met.
 
@@ -363,21 +363,23 @@ parkland_model |>
 
 ## Insights for Q4:
 
-**Scatterplot:** - All Toronto regions show a negative association between the percentage of high-rise buildings in a neighbourhood and the area of parkland per resident. - Toronto and East York has a flatter regression line and noticeably less parkland than Etobicoke, North York, and Scarborough. - Outliers mostly appear in low-rise areas (0%-50%), except for one high-rise outlier in Toronto and East York (\~90%). - R-squared value is 0.105: the model explains 10.5% of the variation in parkland per resident. This is to be expected, given other geographical and historical factors.
+**Scatterplot:** 
+- All Toronto regions show a negative association between the percentage of high-rise buildings in a neighbourhood and the area of parkland per resident.
+- Toronto and East York has a flatter regression line and noticeably less parkland than Etobicoke, North York, and Scarborough.
+- Outliers mostly appear in low-rise areas (0%-50%), except for one high-rise outlier in Toronto and East York (~90%). 
+- R-squared value is 0.105: the model explains 10.5% of the variation in parkland per resident. This is to be expected, given other geographical and historical factors.
 
-**Linear regression model:** - Holding region constant, each 1% increase in high-rise buildings is associated with an average decrease of 0.18 $m^2$ of parkland per resident. - The predicted intercepts of Etobicoke (40.62 $m^2$), North York (35.65 $m^2$), and Scarborough (37.72 $m^2$) are similar, but much lower for Toronto and East York (22.01 $m^2$).
+**Linear regression model:** 
+- Holding region constant, each 1% increase in high-rise buildings is associated with an average decrease of 0.18 $m^2$ of parkland per resident. 
+- The predicted intercepts of Etobicoke (40.62 $m^2$), North York (35.65 $m^2$), and Scarborough (37.72 $m^2$) are similar, but much lower for Toronto and East York (22.01 $m^2$).
 
 ## Q4 Conclusion:
 
 High-rise neighbourhoods across Toronto tend to have less parkland per resident than low-rise areas. The City of Toronto should prioritize developing or expanding more green spaces in these high-density areas.
 
-**Limitations:** - Population data is from 2021 and may not reflect the current situation. - `park_area_km2` excludes non-park green spaces -- Individual site conditions must be evaluated alongside this data.
-
-## Question #5: Shanvanth (Shaun) Arunmozhi - Do restaurant density and household income predict whether a Toronto neighbourhood has entertainment venues?
-
-- Entertainment venues (theatres, live music spaces, nightclubs) are part of a neighbourhood's social infrastructure.
-- **Why it matters:** Tests whether missing entertainment venues is mostly a commercial-zoning pattern (fewer restaurants nearby) or whether neighbourhood income also plays a role.
-- Comparing a restaurant-only model against a restaurant + income model shows how much income adds to predicting entertainment access.
+**Limitations:** 
+- Population data is from 2021 and may not reflect the current situation.
+- `park_area_km2` excludes non-park green spaces -- Individual site conditions must be evaluated alongside this data.
 
 ## Q5: Variables & Approach
 
