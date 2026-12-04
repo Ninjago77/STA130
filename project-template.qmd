@@ -255,7 +255,7 @@ Q3_toronto |>
     y = "Takeout Establishments per km²",
     title = "Walking Commuters (grouped by level) vs. Takeout Density ",
     color = "Walking commuter level",
-    caption = "Source: City of Toronto Neighbourhood Profiles"
+    caption = "Figure 3"
   )
 ```
 
@@ -285,11 +285,13 @@ Q3_toronto |>
 ## Q3:  Insight & Limitation: 
 Insight:
 
-1. There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted R2=0.715, explaining $71.5\%$ of variation).
-2. Each 1 percentage point increase in walking commuters corresponds to 11.93 more takeout establishments per km2 in the high-walking group (based on only 7 neighbourhoods), versus 2.08 for low and 1.26 for medium; the -351.14 baseline intercept is not practically meaningful outside the high group's $>30\%$ range.
-3. Dense commercial neighbourhoods with high walking commuter have a significantly higher concentration of takeout food options per km2, whereas low and medium-walking neighbourhoods show much lower densities with only gradual increases.
+**Insights:**
 
-Limitation: Although it has high correlation, it is important to note that we don’t know the percentage of walking commuters compared to the population of the neighbourhood, so we can not infer the quantity of walking commuters in this case.
+1. There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted $R^2 = 0.715$, explaining $71.5\%$ of variation).
+2. Each 1 percentage point increase in walking commuters corresponds to 11.93 more takeout establishments per $km^2$ in the high-walking group (based on only 7 neighbourhoods), versus 2.08 for low and 1.26 for medium.
+3. Dense commercial neighbourhoods with high walking commuters have a significantly higher density of takeout food options per $km^2$, while low and medium-walking neighbourhoods show much lower densities with only gradual increases.
+
+**Limitation:** We don’t know the percentage of walking commuters compared to the population of the neighbourhood, so we can not infer the quantity of walking commuters in this case.
 
 
 ## Question #4: Angela Zhang - Is there an association between the share of occupied dwelling in high-rise buildings and parkland available per resident across Toronto neighbourhoods?
