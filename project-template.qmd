@@ -61,19 +61,6 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 ## Question #1: Xingyu Duan - Do lower-income neighbourhoods struggle more with shelter costs than higher-income neighbourhoods, and does this differ for renters and owners?
 
-### Data Summary
-
-**Key Variables:**
-
-- median_household_income: Median total annual household income in 2020, measured in Canadian dollars. Half of households have incomes below this value, and approximately half have incomes above it.
-- pct_renters_30plus_shelter: percentage of tenant households spending 30% or more of income on shelter.
-- pct_owners_30plus_shelter: percentage of owner households spending 305 or more of income on shelter.
-- median_monthly_rent: Median monthly shelter costs for rented dwellings, measured in Canadian dollars. Includes rent and applicable utilities and municipal services.
-
-**Data Wrangling:**
-
-- \[income_group: grouping of median_household_income to low, medium, and high.\]
-
 This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support.
 
 ## Q1: Variables & Approach
