@@ -1,6 +1,6 @@
 ---
-title: "A Statistical Analysis Using the City of Toronto’s Open Data"
-subtitle: "Evaluating How Well Toronto’s Neighbourhoods Support Residents’ Daily Needs"
+title: "Evaluating How Well Toronto’s Neighbourhoods Support Residents’ Daily Needs"
+subtitle: "A Statistical Analysis Using the City of Toronto’s Open Data"
 author: "Angela Zhang, Deandra Azzahra, Jessica Jung, Shaun Arunmozhi, Xingyu Duan | Group 204-A"
 date: today
 format:
