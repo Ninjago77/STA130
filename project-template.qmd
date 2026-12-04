@@ -517,7 +517,7 @@ bind_rows(
 
 - **Update Post-2021 Data:** Integrate recent rent, inflation, and new high-rise development figures to reflect current urban pressures.
 
-**Connection to Theme:** Across Toronto’s neighbourhoods, gaps in daily quality of life are driven more by building density and whether residents rent or own than by income alone. Findings include the relatively even distribution of playgrounds for children, high housing costs for renters across the city, and greater access to takeout establishments in neighbourhoods with walking commuters. However, lower-income homeowners face greater difficulty managing housing expenses, and high-rise neighbourhoods often lack sufficient park space. To create a fairer city, Toronto should prioritize adding parks to high-rise neighbourhoods.
+**Connection to Theme:** Positive findings include the relatively even distribution of playgrounds for children, similar cost burden for renters across the city, and greater access to takeout establishments in neighbourhoods with walking commuters. However, lower-income homeowners face greater difficulty managing housing expenses, and high-rise neighbourhoods often lack sufficient park space. To create a fairer city, Toronto should prioritize adding parks to high-rise neighbourhoods.
 
 ## References & Acknowledgements (if applicable)
 
