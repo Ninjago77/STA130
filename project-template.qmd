@@ -327,7 +327,7 @@ parkland_plot <- toronto |>
   ggplot(aes(x=pct_highrise, y=parkland_per_resident, color = toronto_region)) +
   geom_point(alpha = 0.5) +
   geom_smooth(method = "lm", se = FALSE) +
-  coord_cartesian(ylim = c(0, 200) +
+  coord_cartesian(ylim = c(0, 200)) +
   labs(
     title = "Fig 4. High-Rise Share vs. Parkland per Resident in Toronto neighbourhoods",
     x = "Occupied dwellings in high-rise apartments (%)",
