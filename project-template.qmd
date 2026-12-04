@@ -1,6 +1,6 @@
 ---
-title: "A Statistical Analysis Using the City of Toronto’s Open Data"
-subtitle: "Evaluating How Well Toronto’s Neighbourhoods Support Residents’ Daily Needs"
+title: "Evaluating How Well Toronto’s Neighbourhoods Support Residents’ Daily Needs"
+subtitle: "A Statistical Analysis Using the City of Toronto’s Open Data"
 author: "Angela Zhang, Deandra Azzahra, Jessica Jung, Shaun Arunmozhi, Xingyu Duan | Group 204-A"
 date: today
 format:
@@ -430,7 +430,7 @@ pred1 <- mod1 |> augment(newdata = test_data, type.predict = "response")
 pred2 <- mod2 |> augment(newdata = test_data, type.predict = "response")
 ```
 
-```{r q5-plot, echo=FALSE, fig.width=9, fig.height=3.5, out.width="95%"}
+```{r q5-plot, echo=FALSE, fig.width=9, fig.height=3.7, out.width="95%"}
 # sigmoid curve plot
 p_sigmoid <- q5_data |>
   ggplot(aes(x = eating_establishments_per_km2, y = has_ent)) +
@@ -441,7 +441,8 @@ p_sigmoid <- q5_data |>
   labs(
     title = "Restaurant Density vs. Entertainment Venues",
     x = "Eating Establishments per km²",
-    y = "Probability of Entertainment Venue"
+    y = "Probability of Entertainment Venue",
+    caption = "Dots = neighbourhoods (1 = Yes, 0 = No); dashed line = 0.5 cutoff.\nZoomed to 0–80 restaurants/km² to show the curve clearly."
   ) +
   theme_minimal()
 
@@ -470,7 +471,8 @@ p_roc <- bind_rows(roc1, roc2) |>
     title = "ROC Curves (Test Set)",
     x = "1 - Specificity (False Positive Rate)",
     y = "Sensitivity (True Positive Rate)",
-    color = NULL
+    color = NULL,
+    caption = "Curves closer to the top-left corner classify better across cutoffs;\ndotted diagonal line represents random guessing."
   ) +
   theme_minimal() +
   theme(legend.position = "bottom")
