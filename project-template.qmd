@@ -211,8 +211,6 @@ model1 |> tidy() |> select(term, estimate) |>
 
 2.  If we were to interpret the linear regression, we would say that for every 1% increase in percent children in the population, the number of playgrounds and splash pads per 1000 kids decreases by 0.11. The intercept is not meaningful in context.
 
-## Q2: Insights and Limitations Continued
-
 3.  This means that Toronto is doing a good job of providing a proportional amount of playgrounds and splash pads to each neighbourhood, so it is supporting its neighbourhoods well in terms of play infrastructure for children.
 
 - Limitation: we do not have data on the size of the playgrounds and splash pads. It is possible that a neighbourhood with a few large playgrounds is just as supportive as neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
