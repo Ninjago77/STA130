@@ -49,6 +49,8 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 ## Introduction
 
+**Toronto Open Data** is the City of Toronto’s official public data portal, managed by the City’s Open Data team. It publishes free, machine-readable municipal datasets, covering areas like transit, licensing, and neighbourhood demographics, to promote transparency and support evidence-based civic research.
+
 **Overall Theme:** Urban Planning and Neighbourhood Development in Toronto Across Recreational Facilities, Housing Affordability, and Local Business Access (probably needs to add when Shaun’s question gets added)
 
 **Research Goal:** Identify potential gaps in urban infrastructure, recreational facilities, housing affordability, and local business access, …, to inform future municipal planning decisions.
@@ -72,8 +74,7 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 - \[income_group: grouping of median_household_income to low, medium, and high.\]
 
-
-This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support. 
+This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support.
 
 ## Q1: Variables & Approach
 
@@ -112,6 +113,7 @@ toronto |>
   geom_boxplot() +
   labs(title = "Owner households", x = "Income group", y = "Percentage of households that spend 30%+ on shelter")
 ```
+
 *How to read it: a value of 40 means 40 out of every 100 renter household spend 30% or more of their income on housing (the other 60 spend less). Each box covers the middle half of Toronto's neighbourhoods and the thick line is the typical (median) one.*
 
 ## Q1: Summary Table
@@ -127,8 +129,7 @@ toronto |>
   kable(caption = "Median housing cost measures by income group")
 ```
 
-Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income. 2. Median rent is higher in higher-income areas (\$1500 vs \$ 1320). 3. Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43).
-- Limitation: 1. We compare neighbourhoods, not households: a "lower income" neighbourhood still has higher-income households. 2.The 30% rule is a simple cut-off: it counts a household spending 31% the same as one spending 60%, ignored the people who cannot find housing at all. 3. One cut-off ($84,500) makes the two groups, so neighbourhoods just below and just above it are very similar.
+Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income. 2. Median rent is higher in higher-income areas (\$1500 vs \$ 1320). 3. Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43). - Limitation: 1. We compare neighbourhoods, not households: a "lower income" neighbourhood still has higher-income households. 2.The 30% rule is a simple cut-off: it counts a household spending 31% the same as one spending 60%, ignored the people who cannot find housing at all. 3. One cut-off (\$84,500) makes the two groups, so neighbourhoods just below and just above it are very similar.
 
 ## Question #2: Jessica Jung - Playground and Splash Pad Level of Service and Children
 
@@ -208,7 +209,7 @@ model1 |> tidy() |> select(term, estimate) |>
 
 ```
 
-## Q2:  Insights & Limitations: 
+## Q2: Insights & Limitations:
 
 1\. There is a very weak, if any, negative association between the level of service of playgrounds and splash pads and the concentration of children. The R\^2 value is 0.05, so the model only accounts for about 5% of the variation in facility service levels across neighbourhoods.
 
@@ -226,12 +227,12 @@ Takeout food is convenient for people traveling on foot who may not have time or
 
 **Variables used:**
 
--   pct_walk_commuters: Percentage of employed commuters who walk as their main mode of transportation to work, among those with a usual workplace or no fixed workplace address.
--   takeout_food_per_km2: Number of licensed take-out or retail food establishments per square kilometre of neighbourhood area.
+- pct_walk_commuters: Percentage of employed commuters who walk as their main mode of transportation to work, among those with a usual workplace or no fixed workplace address.
+- takeout_food_per_km2: Number of licensed take-out or retail food establishments per square kilometre of neighbourhood area.
 
 **New variables/groups defined:**
 
--   category_walk_pct: A grouped level for pct_walk_commuters, with 'low' for $15\%$ or less, 'medium' for more than $15\%$ up to $30\%$, and 'high' for more than $30\%$
+- category_walk_pct: A grouped level for pct_walk_commuters, with 'low' for $15\%$ or less, 'medium' for more than $15\%$ up to $30\%$, and 'high' for more than $30\%$
 
 ## Q3: Visualization
 
@@ -282,17 +283,17 @@ Q3_toronto |>
     ))
 ```
 
-## Q3:  Insight & Limitation: 
+## Q3: Insight & Limitation:
+
 Insight:
 
 **Insights:**
 
-1. There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted $R^2 = 0.715$, explaining $71.5\%$ of variation).
-2. Each 1 percentage point increase in walking commuters corresponds to 11.93 more takeout establishments per $km^2$ in the high-walking group (based on only 7 neighbourhoods), versus 2.08 for low and 1.26 for medium.
-3. Dense commercial neighbourhoods with high walking commuters have a significantly higher density of takeout food options per $km^2$, while low and medium-walking neighbourhoods show much lower densities with only gradual increases.
+1.  There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted $R^2 = 0.715$, explaining $71.5\%$ of variation).
+2.  Each 1 percentage point increase in walking commuters corresponds to 11.93 more takeout establishments per $km^2$ in the high-walking group (based on only 7 neighbourhoods), versus 2.08 for low and 1.26 for medium.
+3.  Dense commercial neighbourhoods with high walking commuters have a significantly higher density of takeout food options per $km^2$, while low and medium-walking neighbourhoods show much lower densities with only gradual increases.
 
 **Limitation:** We don’t know the percentage of walking commuters compared to the population of the neighbourhood, so we can not infer the quantity of walking commuters in this case.
-
 
 ## Question #4: Angela Zhang - Is there an association between the share of occupied dwelling in high-rise buildings and parkland available per resident across Toronto neighbourhoods?
 
@@ -379,12 +380,6 @@ High-rise neighbourhoods across Toronto tend to have less parkland per resident 
 **Limitations:** 
 - Population data is from 2021 and may not reflect the current situation.
 - `park_area_km2` excludes non-park green spaces -- Individual site conditions must be evaluated alongside this data.
-
-## Question #5: Shanvanth (Shaun) Arunmozhi - Do restaurant density and household income predict whether a Toronto neighbourhood has entertainment venues?
-
-- Entertainment venues (theatres, live music spaces, nightclubs) are part of a neighbourhood's social infrastructure.
-- **Why it matters:** Tests whether missing entertainment venues is mostly a commercial-zoning pattern (fewer restaurants nearby) or whether neighbourhood income also plays a role.
-- Comparing a restaurant-only model against a restaurant + income model shows how much income adds to predicting entertainment access.
 
 ## Q5: Variables & Approach
 
@@ -494,30 +489,17 @@ bind_rows(
 - **Income adds little:** Adding median household income produces nearly identical ROC curves and test accuracy (`r round(mean((pred1$.fitted >= 0.5) == pred1$has_ent), 3)` vs. `r round(mean((pred2$.fitted >= 0.5) == pred2$has_ent), 3)`), showing entertainment access tracks commercial density rather than wealth.
 - **Limitations:** With 158 neighbourhoods total, the test set is small (40 neighbourhoods), and business licences do not capture venue size or unlicensed community spaces.
 
-## Overall Limitations
-
-It is optional to include this as a stand-alone section at the end, you could also choose to discuss this at the end of each research question
-
-**Data Limitations:**
-
-- \[Limitation 1\]
-- \[Limitation 2\]
+## Overall Conclusion
 
 **Future Directions:**
 
-- \[How these could be addressed\]
+1\. **Measure Capacity & Quality:** Incorporate facility square footage, park amenities, and venue size rather than relying solely on facility counts.
 
-## Overall Conclusion
+2\. **Include Travel Across Borders:** Account for residents walking or taking transit to nearby neighbourhoods for parks, food, and entertainment.
 
-**Key Findings:**
+3\. **Update Post-2021 Data:** Integrate recent rent, inflation, and new high-rise development figures to reflect current urban pressures.
 
-- \[Finding 1 related to theme\]
-- \[Finding 2 related to theme\]
-- \[Finding 3 related to theme\]
-
-**Connection to Theme:**
-
-\[How findings relate back to unifying theme\]
+**Connection to Theme:** Across Toronto’s neighbourhoods, gaps in daily quality of life are driven more by building density and whether residents rent or own than by income alone. While playgrounds are spread fairly evenly for children and renters face high housing costs citywide, lower-income homeowners struggle more with housing bills, high-rise areas lack park space, and takeout food and entertainment clusters mainly in busy, walkable areas. To plan a fairer city, Toronto should prioritize adding parks to high-rise neighbourhoods and encouraging local businesses in under-served areas.
 
 ## References & Acknowledgements (if applicable)
 
