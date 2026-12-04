@@ -1,6 +1,6 @@
 ---
-title: "Project Title"
-subtitle: "Project subtitle (if applicable)"
+title: "A Statistical Analysis Using the City of Toronto’s Open Data"
+subtitle: "Evaluating How Well Toronto’s Neighbourhoods Support Residents’ Daily Needs"
 author: "Angela Zhang, Deandra Azzahra, Jessica Jung, Shaun Arunmozhi, Xingyu Duan | Group 204-A"
 date: today
 format:
@@ -384,6 +384,11 @@ High-rise neighbourhoods across Toronto tend to have less parkland per resident 
 
 - park_area_km2 excludes non-park green spaces – Individual site conditions must be evaluated alongside this data.
 
+## Question #5: Shanvanth Arunmozhi - Do restaurant density and household income predict whether a Toronto neighbourhood has entertainment venues?
+
+- Entertainment venues (theatres, live music spaces, nightclubs) are part of a neighbourhood's social infrastructure.
+- **Why it matters:** Tests whether missing entertainment venues is mostly a commercial-zoning pattern (fewer restaurants nearby) or whether neighbourhood income also plays a role.
+- Comparing a restaurant-only model against a restaurant + income model shows how much income adds to predicting entertainment access.
 
 
 ## Q5: Variables & Approach
