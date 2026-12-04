@@ -57,7 +57,9 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 **Audience:** Municipal policymakers, urban planners, community organizations.
 
-## Data Summary
+## Question #1: Xingyu Duan - Do lower-income neighbourhoods struggle more with shelter costs than higher-income neighbourhoods, and does this differ for renters and owners?
+
+### Data Summary
 
 **Key Variables:**
 
@@ -70,7 +72,6 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 - \[income_group: grouping of median_household_income to low, medium, and high.\]
 
-## Question #1: Xingyu Duan - Do lower-income neighbourhoods struggle more with shelter costs than higher-income neighbourhoods, and does this differ for renters and owners?
 
 This question is relevant to the City of Toronto when exploring whether housing is affordable for a neighbourhood's residents, because housing costs affect whether people can afford to stay in their neighbourhood. Lower-income neighbourhoods are often assumed to be the most stretched by shelter costs, but renters and owners may be affected differently. If income alone does not show where households are stretched, the City could miss neighbourhoods that might benefit from innvestment in affordable housing support. 
 
@@ -127,6 +128,7 @@ toronto |>
 ```
 
 Insights for Q1 1. Renter burden is similar in both groups (median 37.7% Lower vs. 39.8% Higher), so lower-income areas don't have that much of an economic burden compared with higher-income. 2. Median rent is higher in higher-income areas (\$1500 vs \$ 1320). 3. Owner burden goes the other way: 27.3% in Lower vs. 20.1% in Higher (correlation with income r = -0.43).
+- Limitation: 1. We compare neighbourhoods, not households: a "lower income" neighbourhood still has higher-income households. 2.The 30% rule is a simple cut-off: it counts a household spending 31% the same as one spending 60%, ignored the people who cannot find housing at all. 3. One cut-off ($84,500) makes the two groups, so neighbourhoods just below and just above it are very similar.
 
 ## Question #2: Jessica Jung - Playground and Splash Pad Level of Service and Children
 
@@ -212,8 +214,6 @@ model1 |> tidy() |> select(term, estimate) |>
 
 2.  If we were to interpret the linear regression, we would say that for every 1% increase in percent children in the population, the number of playgrounds and splash pads per 1000 kids decreases by 0.11. The intercept is not meaningful in context.
 
-## Q2: Insights and Limitations Continued
-
 3.  This means that Toronto is doing a good job of providing a proportional amount of playgrounds and splash pads to each neighbourhood, so it is supporting its neighbourhoods well in terms of play infrastructure for children.
 
 - Limitation: we do not have data on the size of the playgrounds and splash pads. It is possible that a neighbourhood with a few large playgrounds is just as supportive as neighbourhood with many smaller playgrounds. Our model only takes into account the quantity of playgrounds and splash pads.
@@ -255,7 +255,7 @@ Q3_toronto |>
     y = "Takeout Establishments per km²",
     title = "Walking Commuters (grouped by level) vs. Takeout Density ",
     color = "Walking commuter level",
-    caption = "Source: City of Toronto Neighbourhood Profiles"
+    caption = "Figure 3"
   )
 ```
 
@@ -285,11 +285,13 @@ Q3_toronto |>
 ## Q3:  Insight & Limitation: 
 Insight:
 
-1. There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted R2=0.715, explaining $71.5\%$ of variation).
-2. Each 1 percentage point increase in walking commuters corresponds to 11.93 more takeout establishments per km2 in the high-walking group (based on only 7 neighbourhoods), versus 2.08 for low and 1.26 for medium; the -351.14 baseline intercept is not practically meaningful outside the high group's $>30\%$ range.
-3. Dense commercial neighbourhoods with high walking commuter have a significantly higher concentration of takeout food options per km2, whereas low and medium-walking neighbourhoods show much lower densities with only gradual increases.
+**Insights:**
 
-Limitation: Although it has high correlation, it is important to note that we don’t know the percentage of walking commuters compared to the population of the neighbourhood, so we can not infer the quantity of walking commuters in this case.
+1. There is a positive association between the percentage of employed residents walking to work and takeout establishment density across Toronto neighbourhoods (adjusted $R^2 = 0.715$, explaining $71.5\%$ of variation).
+2. Each 1 percentage point increase in walking commuters corresponds to 11.93 more takeout establishments per $km^2$ in the high-walking group (based on only 7 neighbourhoods), versus 2.08 for low and 1.26 for medium.
+3. Dense commercial neighbourhoods with high walking commuters have a significantly higher density of takeout food options per $km^2$, while low and medium-walking neighbourhoods show much lower densities with only gradual increases.
+
+**Limitation:** We don’t know the percentage of walking commuters compared to the population of the neighbourhood, so we can not infer the quantity of walking commuters in this case.
 
 
 ## Question #4: Angela Zhang - Is there an association between the share of occupied dwelling in high-rise buildings and parkland available per resident across Toronto neighbourhoods?
@@ -327,7 +329,7 @@ parkland_plot <- toronto |>
   ggplot(aes(x=pct_highrise, y=parkland_per_resident, color = toronto_region)) +
   geom_point(alpha = 0.5) +
   geom_smooth(method = "lm", se = FALSE) +
-  coord_cartesian(ylim = c(0, 200) +
+  coord_cartesian(ylim = c(0, 200)) +
   labs(
     title = "Fig 4. High-Rise Share vs. Parkland per Resident in Toronto neighbourhoods",
     x = "Occupied dwellings in high-rise apartments (%)",
@@ -352,7 +354,7 @@ parkland_model |>
   "North York CC", 
   "Scarborough CC", 
   "Toronto and East York CC"),
-  estimate = round(estimate, 3)
+  estimate = round(estimate, 3),
   p.value = round(p.value, 3)) |>
   kable(col.names = c("Term", "Estimate", "p-value"), 
   caption = "Linear Regression Model of the Percentage of High-rise buildings vs. Parkland per Resident ($m^2$)")
