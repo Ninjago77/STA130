@@ -51,9 +51,9 @@ toronto <- read_csv("toronto_neighbourhoods_STA130.csv")
 
 **Toronto Open Data** is the City of Toronto’s official public data portal, managed by the City’s Open Data team. It publishes free, machine-readable municipal datasets, covering areas like transit, licensing, and neighbourhood demographics, to promote transparency and support evidence-based civic research.
 
-**Overall Theme:** Urban Planning and Neighbourhood Development in Toronto Across Recreational Facilities, Housing Affordability, and Local Business Access (probably needs to add when Shaun’s question gets added)
+**Overall Theme:** Urban Planning and Neighbourhood Development in Toronto Across Recreational Facilities, Housing Affordability, Local Business Access and Eating Establishment Availability.
 
-**Research Goal:** Identify potential gaps in urban infrastructure, recreational facilities, housing affordability, and local business access, …, to inform future municipal planning decisions.
+**Research Goal:** Identify potential gaps in urban infrastructure, recreational facilities, housing affordability, and local business access, eating esablishment availability, to inform future municipal planning decisions.
 
 **Target Population:** All 158 neighbourhoods in Toronto city.
 
